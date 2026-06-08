@@ -1,4 +1,3 @@
-#include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/LikeItemLayer.hpp>
 
 using namespace geode::prelude;
@@ -7,20 +6,13 @@ int nodeIDsMajorVersion = -1;
 int nodeIDsMinorVersion = -1;
 bool calledAlready = false;
 
-class $modify(MyMenuLayer, MenuLayer) {
-	bool init() {
-		if (!MenuLayer::init()) return false;
-
-		if (calledAlready) return true;
-		calledAlready = true;
-
-		auto nodeIDsVersion = Loader::get()->getLoadedMod("geode.node-ids")->getVersion();
-		nodeIDsMajorVersion = static_cast<int>(nodeIDsVersion.getMajor());
-		nodeIDsMinorVersion = static_cast<int>(nodeIDsVersion.getMinor());
-
-		return true;
-	}
-};
+$on_game(ModsLoaded) {
+	Mod* nodeIDs = Loader::get()->getLoadedMod("geode.node-ids");
+	if (!nodeIDs) return;
+	auto nodeIDsVersion = nodeIDs->getVersion();
+	nodeIDsMajorVersion = static_cast<int>(nodeIDsVersion.getMajor());
+	nodeIDsMinorVersion = static_cast<int>(nodeIDsVersion.getMinor());
+}
 
 class $modify(MyLikeItemLayer, LikeItemLayer) {
 	static void onModify(auto & self) {
@@ -35,26 +27,20 @@ class $modify(MyLikeItemLayer, LikeItemLayer) {
 		auto* likeButtonNode = m_mainLayer->querySelector("action-menu > like-button");
 		auto* dislikeButtonNode = m_mainLayer->querySelector("action-menu > dislike-button");
 		auto* likeDislikeParent = m_mainLayer->getChildByID("action-menu");
-		if (!likeButtonNode || !dislikeButtonNode || !likeDislikeParent) {
-			if (nodeIDsMinorVersion < 22 && nodeIDsMajorVersion < 2) {
-				likeButtonNode = m_buttonMenu->getChildByType<CCMenuItemSpriteExtra>(1);
-				dislikeButtonNode = m_buttonMenu->getChildByType<CCMenuItemSpriteExtra>(2);
-				likeDislikeParent = m_buttonMenu;
-			} else return true;
-		}
 
 		auto* likeButton = static_cast<CCMenuItemSpriteExtra*>(likeButtonNode);
 		auto* dislikeButton = static_cast<CCMenuItemSpriteExtra*>(dislikeButtonNode);
 
-		auto* fuckYouSprite = CCSprite::create("fuckYou.png"_spr);
+		auto* fuckYouSprite = CCSprite::create("logo.png"_spr);
 		auto* fuckYouCircle = CircleButtonSprite::create(fuckYouSprite);
-		fuckYouCircle->setScale(1.2f);
+		fuckYouCircle->setScale(.6f);
 		auto* middleFingerButton = CCMenuItemSpriteExtra::create(
 			fuckYouCircle, this, menu_selector(MyLikeItemLayer::onFuckYou)
 		);
 		fuckYouSprite->setScale(.85f);
-		middleFingerButton->setID("fuck-this-level-button"_spr);
-		if (type == LikeItemType::LevelList) middleFingerButton->setUserObject("alphalaneous.tooltips/tooltip", CCString::create("Fuck This Level List"));
+		middleFingerButton->setID("you-are-fuck-map-button"_spr);
+		if (type == LikeItemType::LevelList) middleFingerButton->setUserObject("alphalaneous.tooltips/tooltip", CCString::create("You Are Fuck Map List"));
+		else middleFingerButton->setUserObject("alphalaneous.tooltips/tooltip", CCString::create("You Are Fuck Map"));
 
 		if (Mod::get()->getSettingValue<bool>("fuckYouCounter")) {
 			CCLabelBMFont* fuckYouCountLabel = CCLabelBMFont::create(fmt::format("\"Fuck You\" Count: {}", Mod::get()->getSavedValue<int64_t>("fuck-you-count", 0)).c_str(), "bigFont.fnt");
@@ -92,7 +78,6 @@ class $modify(MyLikeItemLayer, LikeItemLayer) {
 
 		m_buttonMenu->addChild(middleFingerButton);
 		middleFingerButton->setPosition(0.f, -15.f);
-
 
 		if (Mod::get()->getSettingValue<bool>("replaceDislike")) {
 			middleFingerButton->setPosition(dislikeButton->getPosition());
