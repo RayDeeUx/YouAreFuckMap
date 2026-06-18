@@ -28,6 +28,11 @@
 			"name": "\"Fuck You\" Counter",
 			"type": "bool",
 			"default": false
+		},
+		"comments": {
+			"name": "Do \"Fuck You\" for Comments Too",
+			"type": "bool",
+			"default": false
 		}
 	},
 	"dependencies": {
