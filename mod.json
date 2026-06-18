@@ -1,5 +1,5 @@
 {
-	"geode": "5.6.1",
+	"geode": "5.7.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -11,7 +11,7 @@
 	"version": "v1.0.0",
 	"developers": ["RayDeeUx", "flingus"],
 	"description": "Hate levels twice as hard now! [citation needed]",
-	"repository": "https://github.com/RayDeeUx/YouAreFuckMap",
+	"repository": "https://codeberg.org/RayDeeUx/YAFM",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",
