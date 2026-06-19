@@ -1,5 +1,5 @@
 # A NOTE ON THE MOD NAME
-### swearing in geode mods *(with several caveats, continue reading)* has been allowed since april 2026. the swearing has to be appropriate within the context of the mod's purpose.
+### swearing in geode mods *(with a caveat, continue reading)* [has been allowed since april 2026](https://discord.com/channels/911701438269386882/1203344695523016814/1497952376403918981). caveat: the swearing has to be appropriate within the context of the mod's purpose.
 
 ### swearing in a geode mod is handled on a per-mod, per-update basis. index staff reserve the right to reject a mod or update if swearing is determined to be too excessive per [here](https://docs.geode-sdk.org/mods/guidelines#nonrules) and [here](https://docs.geode-sdk.org/mods/guidelines/#fuck-x-mods).
 
