@@ -3,7 +3,7 @@
 
 ### swearing in a geode mod is handled on a per-mod, per-update basis. index staff reserve the right to reject a mod or update if swearing is determined to be too excessive per [here](https://docs.geode-sdk.org/mods/guidelines#nonrules) and [here](https://docs.geode-sdk.org/mods/guidelines/#fuck-x-mods).
 
-### the swearing in this specific mod was approved by hjfod himself. anyone who takes issue with that should take several deep breaths before making angry (and permanent) social media posts.
+### the swearing in [this specific mod](mod:raydeeux_flingus.fuckthislevel) [was approved by hjfod himself](./about.md). anyone who takes issue with that should take several deep breaths before making angry (and permanent) social media posts.
 # YouAreFuckMap
 
 Now you can hate levels (and level lists) twice as harder than usual! <c-aaaaaa>*[citation needed]*</c>
