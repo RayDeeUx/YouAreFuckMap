@@ -62,22 +62,6 @@ class $modify(MyLikeItemLayer, LikeItemLayer) {
 			fuckYouSpecificCountLabel->setPosition(w, 78.f);
 		}
 
-		if (nodeIDsMinorVersion > 21 && nodeIDsMajorVersion > 0) {
-			likeDislikeParent->addChild(middleFingerButton);
-			if (Mod::get()->getSettingValue<bool>("replaceDislike")) {
-				dislikeButton->setOpacity(0);
-				dislikeButton->setScale(0.f);
-				dislikeButton->setVisible(false);
-				dislikeButton->setEnabled(false);
-				dislikeButton->m_pListener = nullptr;
-				dislikeButton->m_pfnSelector = nullptr;
-			} else {
-				dislikeButton->setZOrder(likeButton->getZOrder() + 1);
-			}
-			likeDislikeParent->updateLayout();
-			return true;
-		}
-
 		m_buttonMenu->addChild(middleFingerButton);
 		middleFingerButton->setPosition(0.f, -15.f);
 
